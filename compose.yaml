@@ -1,0 +1,16 @@
+services:
+  ubuntu-apache:
+    image: ubuntu:22.04
+    container_name: ubuntu_apache_server
+    ports:
+      - "80:80"
+    volumes:
+      - /dir1:/dir2
+    environment:
+      - DEBIAN_FRONTEND=noninteractive
+    command: >
+      bash -lc "apt-get update &&
+                apt-get install -y apache2 &&
+                echo 'ServerName localhost' >> /etc/apache2/apache2.conf &&
+                echo 'hello all' > /var/www/html/index.html &&
+                apachectl -D FOREGROUND"
